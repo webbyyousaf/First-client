@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greater Minds Helping Hands Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #2d7d72;
+  --teal-dark: #1f5c54;
+  --teal-light: #4aada0;
+  --teal-pale: #d0ebe8;
+  --warm: #f7f3ee;
+  --cream: #faf8f5;
+  --charcoal: #1e2a28;
+  --text: #374740;
+  --muted: #6b7d79;
+  --gold: #c9914a;
+  --gold-light: #e0b06e;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Nunito',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+/* ─── NAV ─────────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 4rem;
+  background:rgba(255,255,255,0.96); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(45,125,114,0.12);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled { box-shadow:0 4px 30px rgba(0,0,0,0.08); }
+.nav-brand { display:flex; align-items:center; gap:0.8rem; text-decoration:none; }
+.nav-brand-icon {
+  width:40px; height:40px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem;
+}
+.nav-brand-text {
+  font-family:'Playfair Display',serif;
+  font-size:1rem; font-weight:700; color:var(--teal-dark);
+  line-height:1.15;
+}
+.nav-brand-text small { display:block; font-family:'Nunito',sans-serif; font-size:0.68rem; font-weight:400; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; }
+.nav-links { display:flex; gap:0.3rem; list-style:none; align-items:center; }
+.nav-links a {
+  text-decoration:none; font-size:0.83rem; font-weight:500;
+  color:var(--muted); padding:0.5rem 0.9rem; border-radius:6px;
+  transition:color 0.2s, background 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color:var(--teal); background:var(--teal-pale); }
+.nav-links .nav-btn {
+  background:var(--teal); color:white !important;
+  padding:0.55rem 1.3rem; border-radius:8px;
+  transition:background 0.2s, transform 0.2s !important;
+}
+.nav-links .nav-btn:hover { background:var(--teal-dark) !important; transform:translateY(-1px); }
+
+/* ─── PAGE SYSTEM ─────────────────────────── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ─── HERO ────────────────────────────────── */
+.hero {
+  min-height:100vh; position:relative; overflow:hidden;
+  display:flex; align-items:center;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1576765608866-5b51046452be?w=1600&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(105deg, rgba(31,92,84,0.92) 0%, rgba(31,92,84,0.75) 55%, rgba(31,92,84,0.3) 100%);
+}
+.hero-content {
+  position:relative; z-index:2;
+  padding:8rem 4rem 4rem;
+  max-width:680px;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  background:rgba(255,255,255,0.15); backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.25);
+  color:white; font-size:0.75rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase;
+  padding:0.4rem 1rem; border-radius:20px; margin-bottom:2rem;
+}
+.hero-eyebrow::before { content:''; width:6px; height:6px; background:#7ee8d8; border-radius:50%; }
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,5vw,4.4rem);
+  font-weight:700; color:white; line-height:1.12; margin-bottom:1.5rem;
+}
+.hero h1 em { font-style:italic; color:#7ee8d8; }
+.hero-desc {
+  font-size:1.05rem; color:rgba(255,255,255,0.82);
+  line-height:1.8; margin-bottom:2.5rem; font-weight:300;
+}
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn-main {
+  background:var(--gold); color:white;
+  padding:0.9rem 2.2rem; border-radius:10px;
+  text-decoration:none; font-size:0.9rem; font-weight:600;
+  letter-spacing:0.02em; transition:background 0.2s, transform 0.2s;
+  border:none; cursor:pointer; display:inline-block;
+}
+.btn-main:hover { background:#b07d38; transform:translateY(-2px); }
+.btn-outline {
+  background:transparent; color:white;
+  padding:0.9rem 2rem; border-radius:10px;
+  text-decoration:none; font-size:0.9rem; font-weight:500;
+  border:2px solid rgba(255,255,255,0.5);
+  transition:border-color 0.2s, background 0.2s;
+  display:inline-block;
+}
+.btn-outline:hover { border-color:white; background:rgba(255,255,255,0.08); }
+.hero-cards {
+  position:absolute; right:4rem; bottom:4rem; z-index:2;
+  display:flex; flex-direction:column; gap:1rem;
+}
+.hero-card {
+  background:rgba(255,255,255,0.12); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:12px; padding:1rem 1.4rem;
+  display:flex; align-items:center; gap:1rem;
+  color:white; min-width:240px;
+  animation:slideLeft 0.6s ease forwards; opacity:0;
+}
+.hero-card:nth-child(1){animation-delay:0.3s}
+.hero-card:nth-child(2){animation-delay:0.5s}
+.hero-card:nth-child(3){animation-delay:0.7s}
+@keyframes slideLeft { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+.hero-card-icon { font-size:1.5rem; }
+.hero-card strong { display:block; font-size:0.9rem; font-weight:600; }
+.hero-card span { font-size:0.75rem; color:rgba(255,255,255,0.7); font-weight:300; }
+
+/* ─── STATS BAR ───────────────────────────── */
+.stats-bar {
+  background:var(--teal-dark); padding:2rem 4rem;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1rem; text-align:center;
+}
+.stat-item strong {
+  display:block; font-family:'Playfair Display',serif;
+  font-size:2rem; color:white; font-weight:700; line-height:1;
+}
+.stat-item span { font-size:0.78rem; color:rgba(255,255,255,0.6); letter-spacing:0.08em; text-transform:uppercase; font-weight:500; }
+
+/* ─── SECTION COMMONS ─────────────────────── */
+.section { padding:6rem 4rem; }
+.section-inner { max-width:1140px; margin:0 auto; }
+.section-tag { display:block; font-size:0.72rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--teal); margin-bottom:0.8rem; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:700; color:var(--charcoal); line-height:1.2; margin-bottom:1rem; }
+.section-sub { font-size:0.95rem; color:var(--muted); line-height:1.8; font-weight:300; max-width:560px; }
+.section-header { text-align:center; margin-bottom:4rem; }
+.section-header .section-sub { margin:0 auto; }
+
+/* ─── SERVICES GRID ───────────────────────── */
+.services-section { background:var(--warm); }
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.svc-card {
+  background:white; border-radius:16px; overflow:hidden;
+  box-shadow:0 2px 20px rgba(0,0,0,0.06);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.svc-card:hover { transform:translateY(-6px); box-shadow:0 12px 40px rgba(45,125,114,0.15); }
+.svc-img { height:200px; overflow:hidden; position:relative; }
+.svc-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+.svc-card:hover .svc-img img { transform:scale(1.05); }
+.svc-img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(31,92,84,0.6), transparent);
+}
+.svc-body { padding:1.8rem; }
+.svc-icon { font-size:1.8rem; margin-bottom:1rem; }
+.svc-body h3 { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; color:var(--charcoal); margin-bottom:0.7rem; }
+.svc-body p { font-size:0.87rem; color:var(--muted); line-height:1.75; font-weight:300; margin-bottom:1.2rem; }
+.svc-tag { display:inline-block; background:var(--teal-pale); color:var(--teal); font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.8rem; border-radius:20px; }
+
+/* ─── ABOUT SPLIT ─────────────────────────── */
+.about-section { background:var(--cream); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.about-imgs { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:1rem; }
+.about-img-main { grid-column:1/-1; border-radius:16px; overflow:hidden; height:260px; }
+.about-img-main img { width:100%; height:100%; object-fit:cover; }
+.about-img-sm { border-radius:12px; overflow:hidden; height:160px; }
+.about-img-sm img { width:100%; height:100%; object-fit:cover; }
+.about-text .section-sub { margin-bottom:1.5rem; }
+.about-text p { font-size:0.9rem; color:var(--muted); line-height:1.8; font-weight:300; margin-bottom:1rem; }
+.values-list { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin:1.5rem 0; }
+.val-item { display:flex; align-items:center; gap:0.6rem; font-size:0.85rem; color:var(--text); font-weight:500; }
+.val-dot { width:8px; height:8px; background:var(--teal); border-radius:50%; flex-shrink:0; }
+.team-row { display:flex; align-items:center; gap:1rem; margin-top:2rem; padding:1.2rem; background:var(--warm); border-radius:12px; border-left:4px solid var(--gold); }
+.team-avatar { width:56px; height:56px; background:linear-gradient(135deg,var(--teal),var(--teal-light)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+.team-info strong { display:block; font-weight:600; color:var(--charcoal); font-size:0.95rem; }
+.team-info span { font-size:0.78rem; color:var(--muted); }
+
+/* ─── TESTIMONIALS ────────────────────────── */
+.testimonials-section { background:var(--teal-dark); }
+.testimonials-section .section-tag { color:var(--teal-light); }
+.testimonials-section .section-title { color:white; }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem; }
+.testi-card {
+  background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12);
+  border-radius:14px; padding:2rem;
+}
+.testi-stars { color:var(--gold-light); font-size:1rem; margin-bottom:1rem; letter-spacing:0.1em; }
+.testi-text { font-size:0.9rem; color:rgba(255,255,255,0.82); line-height:1.75; font-style:italic; font-weight:300; margin-bottom:1.5rem; }
+.testi-author { display:flex; align-items:center; gap:0.8rem; }
+.testi-avatar { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:1rem; }
+.testi-author strong { display:block; color:white; font-size:0.85rem; font-weight:600; }
+.testi-author span { color:rgba(255,255,255,0.5); font-size:0.75rem; }
+
+/* ─── GALLERY ─────────────────────────────── */
+.gallery-section { background:var(--warm); }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:200px 200px; gap:1rem; }
+.gallery-item { border-radius:12px; overflow:hidden; cursor:pointer; position:relative; }
+.gallery-item:first-child { grid-column:1/2; grid-row:1/3; }
+.gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+.gallery-item:hover img { transform:scale(1.06); }
+.gallery-overlay { position:absolute; inset:0; background:rgba(31,92,84,0); transition:background 0.3s; display:flex; align-items:center; justify-content:center; }
+.gallery-item:hover .gallery-overlay { background:rgba(31,92,84,0.3); }
+.gallery-overlay span { color:white; font-size:1.5rem; opacity:0; transition:opacity 0.3s; }
+.gallery-item:hover .gallery-overlay span { opacity:1; }
+
+/* ─── CONTACT PAGE ────────────────────────── */
+.contact-hero {
+  padding:10rem 4rem 4rem;
+  background:linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+  text-align:center;
+}
+.contact-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4vw,3.5rem); color:white; font-weight:700; margin-bottom:1rem; }
+.contact-hero p { font-size:1rem; color:rgba(255,255,255,0.75); font-weight:300; max-width:500px; margin:0 auto; }
+.contact-body { padding:5rem 4rem; background:var(--warm); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:4rem; max-width:1100px; margin:0 auto; }
+.contact-info-cards { display:flex; flex-direction:column; gap:1.2rem; }
+.info-card {
+  background:white; border-radius:14px; padding:1.5rem;
+  display:flex; gap:1.2rem; align-items:flex-start;
+  box-shadow:0 2px 16px rgba(0,0,0,0.06);
+}
+.info-icon {
+  width:46px; height:46px; background:var(--teal-pale);
+  border-radius:12px; display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; flex-shrink:0;
+}
+.info-card strong { display:block; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--teal); font-weight:600; margin-bottom:0.4rem; }
+.info-card p { font-size:0.88rem; color:var(--text); line-height:1.6; font-weight:400; }
+.contact-form-box { background:white; border-radius:20px; padding:3rem; box-shadow:0 4px 40px rgba(0,0,0,0.08); }
+.contact-form-box h2 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--charcoal); margin-bottom:0.5rem; }
+.contact-form-box p { font-size:0.88rem; color:var(--muted); margin-bottom:2rem; font-weight:300; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.fg { margin-bottom:1.2rem; }
+.fg label { display:block; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem; }
+.fg input, .fg textarea, .fg select {
+  width:100%; background:var(--warm); border:1.5px solid transparent;
+  border-radius:10px; padding:0.8rem 1rem;
+  font-family:'Nunito',sans-serif; font-size:0.88rem; color:var(--text);
+  outline:none; transition:border-color 0.2s, background 0.2s;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--teal); background:white; }
+.fg textarea { resize:vertical; min-height:110px; }
+.fg select option { background:white; }
+.form-submit {
+  width:100%; background:var(--teal); color:white; border:none;
+  padding:1rem; border-radius:10px; font-family:'Nunito',sans-serif;
+  font-size:0.9rem; font-weight:600; cursor:pointer; letter-spacing:0.03em;
+  transition:background 0.2s, transform 0.2s; margin-top:0.5rem;
+}
+.form-submit:hover { background:var(--teal-dark); transform:translateY(-2px); }
+
+/* ─── SERVICES PAGE ───────────────────────── */
+.page-hero {
+  padding:10rem 4rem 5rem; position:relative; overflow:hidden;
+}
+.page-hero-bg {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, #1a4a44 0%, var(--teal) 100%);
+}
+.page-hero-bg::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.page-hero-content { position:relative; z-index:2; max-width:660px; }
+.page-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,4vw,3.8rem); color:white; font-weight:700; line-height:1.15; margin-bottom:1rem; }
+.page-hero p { font-size:1rem; color:rgba(255,255,255,0.75); line-height:1.8; font-weight:300; }
+
+/* Services full page */
+.svc-full-grid { display:grid; gap:5rem; }
+.svc-full-item { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.svc-full-item:nth-child(even) .svc-full-text { order:-1; }
+.svc-full-img { border-radius:20px; overflow:hidden; height:380px; box-shadow:0 12px 50px rgba(0,0,0,0.12); }
+.svc-full-img img { width:100%; height:100%; object-fit:cover; }
+.svc-full-text .section-tag { margin-bottom:0.5rem; }
+.svc-full-text h2 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--charcoal); margin-bottom:1rem; line-height:1.25; }
+.svc-full-text p { font-size:0.9rem; color:var(--muted); line-height:1.8; font-weight:300; margin-bottom:1rem; }
+.svc-bullets { list-style:none; margin:1.5rem 0; }
+.svc-bullets li { display:flex; align-items:flex-start; gap:0.7rem; font-size:0.88rem; color:var(--text); margin-bottom:0.6rem; }
+.svc-bullets li::before { content:'✓'; color:var(--teal); font-weight:700; margin-top:0.05rem; flex-shrink:0; }
+
+/* ─── ABOUT PAGE ──────────────────────────── */
+.about-page-mission {
+  background:var(--teal); padding:5rem 4rem;
+  display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;
+}
+.mission-text h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.5rem); color:white; font-weight:700; margin-bottom:1.2rem; line-height:1.3; }
+.mission-text p { font-size:0.95rem; color:rgba(255,255,255,0.82); line-height:1.8; font-weight:300; }
+.mission-img { border-radius:20px; overflow:hidden; height:340px; }
+.mission-img img { width:100%; height:100%; object-fit:cover; }
+.values-section { background:var(--warm); padding:5rem 4rem; }
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.value-card {
+  background:white; border-radius:16px; padding:2.5rem 2rem;
+  text-align:center; box-shadow:0 2px 20px rgba(0,0,0,0.06);
+  transition:transform 0.3s;
+}
+.value-card:hover { transform:translateY(-4px); }
+.value-card-icon { font-size:2.5rem; margin-bottom:1.2rem; display:block; }
+.value-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--charcoal); margin-bottom:0.8rem; }
+.value-card p { font-size:0.85rem; color:var(--muted); line-height:1.7; font-weight:300; }
+.leadership-section { background:var(--cream); padding:5rem 4rem; }
+.leadership-card {
+  display:grid; grid-template-columns:auto 1fr; gap:3rem;
+  align-items:center; max-width:800px; margin:0 auto;
+  background:white; border-radius:20px; padding:3rem;
+  box-shadow:0 4px 40px rgba(0,0,0,0.08);
+}
+.leader-photo {
+  width:180px; height:180px; border-radius:50%; overflow:hidden;
+  border:4px solid var(--teal-pale);
+}
+.leader-photo img { width:100%; height:100%; object-fit:cover; }
+.leader-info h3 { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--charcoal); margin-bottom:0.3rem; }
+.leader-title { color:var(--teal); font-size:0.82rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; display:block; }
+.leader-info p { font-size:0.88rem; color:var(--muted); line-height:1.8; font-weight:300; }
+
+/* ─── CTA BAND ────────────────────────────── */
+.cta-band {
+  background:linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  padding:4rem; text-align:center;
+}
+.cta-band h2 { font-family:'Playfair Display',serif; font-size:2rem; color:white; font-weight:700; margin-bottom:1rem; }
+.cta-band p { color:rgba(255,255,255,0.85); font-size:0.95rem; font-weight:300; margin-bottom:2rem; }
+.btn-white {
+  background:white; color:var(--gold);
+  padding:0.9rem 2.5rem; border-radius:10px;
+  text-decoration:none; font-size:0.9rem; font-weight:700;
+  transition:transform 0.2s, box-shadow 0.2s;
+  display:inline-block;
+}
+.btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.15); }
+
+/* ─── FOOTER ──────────────────────────────── */
+footer {
+  background:var(--charcoal); padding:4rem;
+}
+.footer-inner {
+  max-width:1140px; margin:0 auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr; gap:4rem;
+  padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.footer-brand .nav-brand-text { font-size:1.1rem; }
+.footer-brand p { font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.7; margin-top:1rem; font-weight:300; max-width:320px; }
+.footer-col h4 { font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:rgba(255,255,255,0.45); margin-bottom:1.2rem; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+.footer-col ul li a { text-decoration:none; color:rgba(255,255,255,0.65); font-size:0.86rem; font-weight:300; transition:color 0.2s; cursor:pointer; }
+.footer-col ul li a:hover { color:var(--teal-light); }
+.footer-bottom { padding-top:2rem; max-width:1140px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-bottom p { font-size:0.78rem; color:rgba(255,255,255,0.3); font-weight:300; }
+
+/* ─── ANIMATIONS ──────────────────────────── */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media(max-width:960px){
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .hero-content { padding:8rem 1.5rem 3rem; }
+  .hero-cards { display:none; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); padding:2rem 1.5rem; }
+  .section { padding:4rem 1.5rem; }
+  .services-grid, .testimonials-grid, .values-grid { grid-template-columns:1fr; }
+  .about-grid, .svc-full-item, .contact-grid, .about-page-mission, .leadership-card { grid-template-columns:1fr; gap:2rem; }
+  .svc-full-item:nth-child(even) .svc-full-text { order:0; }
+  .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gallery-item:first-child { grid-column:1/-1; grid-row:auto; }
+  .footer-inner { grid-template-columns:1fr; gap:2rem; }
+  .page-hero { padding:8rem 1.5rem 3rem; }
+  .contact-hero, .contact-body { padding-left:1.5rem; padding-right:1.5rem; }
+  .form-row { grid-template-columns:1fr; }
+  .cta-band { padding:3rem 1.5rem; }
+  footer { padding:3rem 1.5rem; }
+  .leader-photo { width:120px; height:120px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="mainNav">
+  <a class="nav-brand" href="#" onclick="showPage('home')">
+    <div class="nav-brand-icon">🌿</div>
+    <div class="nav-brand-text">
+      Greater Minds Helping Hands
+      <small>Inc.</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About Us</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact" class="nav-btn">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Atlanta, Georgia · Serving Our Community</div>
+      <h1>Healing Minds,<br><em>Uplifting</em> Lives</h1>
+      <p class="hero-desc">Greater Minds Helping Hands Inc. provides compassionate adult mental health and day care services — empowering individuals to thrive with dignity, purpose, and joy.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-main" onclick="showPage('contact')">Get Started Today</a>
+        <a href="#" class="btn-outline" onclick="showPage('services')">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <span class="hero-card-icon">🧠</span>
+        <div><strong>Mental Health Care</strong><span>Adult clinic services</span></div>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">🤲</span>
+        <div><strong>Adult Day Care</strong><span>Structured daily support</span></div>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">📍</span>
+        <div><strong>Austell, GA</strong><span>Serving metro Atlanta</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item"><strong>2+</strong><span>Services Offered</span></div>
+    <div class="stat-item"><strong>100%</strong><span>Client Focused</span></div>
+    <div class="stat-item"><strong>ATL</strong><span>Metro Area Served</span></div>
+    <div class="stat-item"><strong>24/7</strong><span>Support Available</span></div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section services-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">What We Provide</span>
+        <h2 class="section-title">Services Tailored<br>to Every Individual</h2>
+        <p class="section-sub">We offer specialized care programs designed to support the mental, emotional, and social well-being of adults in our community.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card reveal">
+          <div class="svc-img">
+            <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=600&q=80" alt="Mental Health Services" loading="lazy">
+            <div class="svc-img-overlay"></div>
+          </div>
+          <div class="svc-body">
+            <div class="svc-icon">🧠</div>
+            <h3>Adult Mental Health Services</h3>
+            <p>Professional, clinic-based mental health care offering individual assessments, therapeutic support, and wellness programs to promote stability and growth.</p>
+            <span class="svc-tag">Primary Service</span>
+          </div>
+        </div>
+        <div class="svc-card reveal" style="transition-delay:0.1s">
+          <div class="svc-img">
+            <img src="https://images.unsplash.com/photo-1576765608866-5b51046452be?w=600&q=80" alt="Adult Day Care" loading="lazy">
+            <div class="svc-img-overlay"></div>
+          </div>
+          <div class="svc-body">
+            <div class="svc-icon">🏡</div>
+            <h3>Adult Day Care Programs</h3>
+            <p>Safe, supervised daytime programs featuring social activities, therapeutic exercises, and structured routines for adults who benefit from daily guided care.</p>
+            <span class="svc-tag">Day Care Center</span>
+          </div>
+        </div>
+        <div class="svc-card reveal" style="transition-delay:0.2s">
+          <div class="svc-img">
+            <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=600&q=80" alt="Community Support" loading="lazy">
+            <div class="svc-img-overlay"></div>
+          </div>
+          <div class="svc-body">
+            <div class="svc-icon">🤝</div>
+            <h3>Family & Community Support</h3>
+            <p>We partner with families and local healthcare providers to ensure each client receives holistic, coordinated care that extends beyond our doors.</p>
+            <span class="svc-tag">Holistic Care</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem">
+        <a href="#" class="btn-main" onclick="showPage('services')">View All Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SPLIT -->
+  <section class="section about-section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-imgs reveal">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80" alt="Team at work" loading="lazy">
+          </div>
+          <div class="about-img-sm">
+            <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=400&q=80" alt="Support session" loading="lazy">
+          </div>
+          <div class="about-img-sm">
+            <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=400&q=80" alt="Community" loading="lazy">
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <span class="section-tag">Who We Are</span>
+          <h2 class="section-title">A Foundation of Care &amp; Compassion</h2>
+          <p class="section-sub">Greater Minds Helping Hands Inc. was founded with a singular purpose: to provide dignified, professional, and heartfelt care to adults who need it most in the Atlanta area.</p>
+          <p>We believe every person deserves access to quality mental health and day care support — delivered with respect, empathy, and clinical excellence.</p>
+          <div class="values-list">
+            <div class="val-item"><div class="val-dot"></div><span>Person-centered care</span></div>
+            <div class="val-item"><div class="val-dot"></div><span>Inclusive environment</span></div>
+            <div class="val-item"><div class="val-dot"></div><span>Family collaboration</span></div>
+            <div class="val-item"><div class="val-dot"></div><span>Mental wellness focus</span></div>
+            <div class="val-item"><div class="val-dot"></div><span>Community rooted</span></div>
+            <div class="val-item"><div class="val-dot"></div><span>Professional excellence</span></div>
+          </div>
+          <div class="team-row">
+            <div class="team-avatar">👩‍💼</div>
+            <div class="team-info">
+              <strong>Mrs. Julia Dyer</strong>
+              <span>Owner & Director, Greater Minds Helping Hands Inc.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">What Families Say</span>
+        <h2 class="section-title" style="color:white">Stories of<br>Transformation</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The team at Greater Minds has been a lifeline for our family. My father is happier and more engaged than he has been in years. The staff genuinely care about every individual."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩</div>
+            <div><strong>Maria T.</strong><span>Family Member</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.15s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"From the moment we walked in, we felt welcomed and understood. The mental health services have made an incredible difference in my mother's daily life and confidence."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👨</div>
+            <div><strong>James R.</strong><span>Son of Client</span></div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.3s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Professional, compassionate, and truly dedicated. Greater Minds doesn't just provide care — they build relationships and restore hope. We're so grateful for this organization."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩</div>
+            <div><strong>Sandra K.</strong><span>Client's Daughter</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">Our Environment</span>
+        <h2 class="section-title">A Place of<br>Warmth &amp; Belonging</h2>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1576765608866-5b51046452be?w=600&q=80" alt="Care" loading="lazy">
+          <div class="gallery-overlay"><span>🌿</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=600&q=80" alt="Support" loading="lazy">
+          <div class="gallery-overlay"><span>🤝</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80" alt="Community" loading="lazy">
+          <div class="gallery-overlay"><span>❤️</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=600&q=80" alt="Wellness" loading="lazy">
+          <div class="gallery-overlay"><span>🌸</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=600&q=80" alt="Team" loading="lazy">
+          <div class="gallery-overlay"><span>⭐</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band reveal">
+    <h2>Ready to Take the First Step?</h2>
+    <p>Reach out today — our team is here to guide you toward the care and support you deserve.</p>
+    <a href="#" class="btn-white" onclick="showPage('contact')">Contact Us Today</a>
+  </div>
+
+</div><!-- end page-home -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: SERVICES
+══════════════════════════════════════════ -->
+<div class="page" id="page-services">
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <span class="section-tag" style="color:#7ee8d8">Our Services</span>
+      <h1>Comprehensive Care<br>for Every Adult</h1>
+      <p>We provide a range of professional, compassionate services designed to meet adults where they are — and help them move forward with confidence and dignity.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--cream)">
+    <div class="section-inner">
+      <div class="svc-full-grid">
+
+        <div class="svc-full-item reveal">
+          <div class="svc-full-img">
+            <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=800&q=80" alt="Mental Health" loading="lazy">
+          </div>
+          <div class="svc-full-text">
+            <span class="section-tag">Primary Service</span>
+            <h2>Adult Mental Health Services</h2>
+            <p>Our adult mental health clinic is at the heart of what we do. We offer a safe, supportive environment where individuals can receive professional care tailored to their unique needs.</p>
+            <p>Our team works collaboratively with clients and families to develop personalized care plans that promote stability, growth, and long-term well-being.</p>
+            <ul class="svc-bullets">
+              <li>Individual mental health assessments</li>
+              <li>Therapeutic counseling and support</li>
+              <li>Wellness and coping skill development</li>
+              <li>Care coordination with other providers</li>
+              <li>Family education and involvement</li>
+            </ul>
+            <a href="#" class="btn-main" onclick="showPage('contact')">Inquire About This Service</a>
+          </div>
+        </div>
+
+        <div class="svc-full-item reveal">
+          <div class="svc-full-img">
+            <img src="https://images.unsplash.com/photo-1576765608866-5b51046452be?w=800&q=80" alt="Day Care" loading="lazy">
+          </div>
+          <div class="svc-full-text">
+            <span class="section-tag">Day Care Center</span>
+            <h2>Adult Day Care Programs</h2>
+            <p>Our adult day care center provides a structured, enriching daytime experience for adults who benefit from supervised care, social connection, and purposeful activities.</p>
+            <p>Designed to give both clients and their families peace of mind, our programs blend therapeutic activities with meaningful social engagement.</p>
+            <ul class="svc-bullets">
+              <li>Structured daily activity programs</li>
+              <li>Social and recreational engagement</li>
+              <li>Health monitoring and assistance</li>
+              <li>Nutritional support and meal programs</li>
+              <li>Transportation coordination</li>
+            </ul>
+            <a href="#" class="btn-main" onclick="showPage('contact')">Inquire About This Service</a>
+          </div>
+        </div>
+
+        <div class="svc-full-item reveal">
+          <div class="svc-full-img">
+            <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=800&q=80" alt="Community Support" loading="lazy">
+          </div>
+          <div class="svc-full-text">
+            <span class="section-tag">Holistic Care</span>
+            <h2>Family &amp; Community Support</h2>
+            <p>We believe great care doesn't happen in isolation. Our team works closely with families, caregivers, and the broader healthcare community to ensure continuity of care.</p>
+            <p>We bridge the gap between clinical services and everyday life — making sure clients and their loved ones feel supported every step of the way.</p>
+            <ul class="svc-bullets">
+              <li>Family consultation and guidance</li>
+              <li>Caregiver support and education</li>
+              <li>Community resource referrals</li>
+              <li>Interdisciplinary care collaboration</li>
+              <li>Ongoing progress communication</li>
+            </ul>
+            <a href="#" class="btn-main" onclick="showPage('contact')">Inquire About This Service</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Not Sure Which Service Is Right?</h2>
+    <p>Our team will help guide you to the best fit. Reach out for a free consultation.</p>
+    <a href="#" class="btn-white" onclick="showPage('contact')">Talk to Our Team</a>
+  </div>
+
+</div><!-- end page-services -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <span class="section-tag" style="color:#7ee8d8">About Us</span>
+      <h1>Our Story,<br>Our Mission</h1>
+      <p>Greater Minds Helping Hands was built on a belief that every person deserves compassionate, dignified care — regardless of their circumstances.</p>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <div class="about-page-mission">
+    <div class="mission-text reveal">
+      <h2>Why We Do What We Do</h2>
+      <p>Our mission is simple but profound: to help individuals lead fuller, more connected lives through professional mental health support and quality day care services. We are driven by genuine care for every person who walks through our doors — and for the families who trust us with their loved ones.</p>
+      <br>
+      <p>Founded and led with heart, Greater Minds Helping Hands brings clinical expertise together with deep community roots in the Atlanta metropolitan area.</p>
+    </div>
+    <div class="mission-img reveal">
+      <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80" alt="Our Mission" loading="lazy">
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <section class="section values-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">Our Values</span>
+        <h2 class="section-title">What We Stand For</h2>
+        <p class="section-sub">Our values guide every interaction, every program, and every decision we make.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <span class="value-card-icon">💛</span>
+          <h3>Compassion</h3>
+          <p>We approach every individual with empathy, patience, and genuine care — recognizing the humanity in each person we serve.</p>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.1s">
+          <span class="value-card-icon">🌟</span>
+          <h3>Excellence</h3>
+          <p>We uphold the highest standards of professional care, continuously improving our programs and practices to deliver the best outcomes.</p>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.2s">
+          <span class="value-card-icon">🤝</span>
+          <h3>Inclusion</h3>
+          <p>We celebrate diversity and create an environment where everyone feels welcome, valued, and respected regardless of background.</p>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.1s">
+          <span class="value-card-icon">🌿</span>
+          <h3>Dignity</h3>
+          <p>Every person in our care is treated with the utmost respect and dignity, preserving their autonomy and sense of self-worth.</p>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.2s">
+          <span class="value-card-icon">👨‍👩‍👧</span>
+          <h3>Family Partnership</h3>
+          <p>We view families as essential partners in care — keeping them informed, involved, and supported throughout the journey.</p>
+        </div>
+        <div class="value-card reveal" style="transition-delay:0.3s">
+          <span class="value-card-icon">🌍</span>
+          <h3>Community</h3>
+          <p>Rooted in Atlanta, we are deeply committed to strengthening the communities we serve through meaningful, accessible care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section leadership-section">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">Leadership</span>
+        <h2 class="section-title">Meet Our Director</h2>
+      </div>
+      <div class="leadership-card reveal">
+        <div class="leader-photo">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Mrs. Julia Dyer" loading="lazy">
+        </div>
+        <div class="leader-info">
+          <h3>Mrs. Julia Dyer</h3>
+          <span class="leader-title">Owner & Director</span>
+          <p>Mrs. Julia Dyer founded Greater Minds Helping Hands Inc. with a vision to create a care organization that truly puts people first. With deep roots in the Atlanta community and a passion for mental health advocacy, she has built a practice that reflects her core belief: every individual deserves care that honors their dignity and potential.</p>
+          <br>
+          <p>Under her leadership, Greater Minds Helping Hands continues to grow as a trusted provider of adult mental health and day care services in the metro Atlanta area.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Come Meet Our Team</h2>
+    <p>We'd love to show you what makes Greater Minds Helping Hands a place of genuine care.</p>
+    <a href="#" class="btn-white" onclick="showPage('contact')">Get in Touch</a>
+  </div>
+
+</div><!-- end page-about -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <div class="contact-hero">
+    <h1>Let's Connect</h1>
+    <p>Whether you have questions, need more information, or are ready to get started — we're here to help.</p>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-grid">
+      <div class="contact-info-cards">
+
+        <div class="info-card reveal">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Primary Location</strong>
+            <p>2740 Jefferson St #A1<br>Austell, GA 30168</p>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">📬</div>
+          <div>
+            <strong>Mailing Address</strong>
+            <p>698 Caron Cir NW<br>Atlanta, GA 30318</p>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <p>(678) 732-8764</p>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">🕐</div>
+          <div>
+            <strong>Office Hours</strong>
+            <p>Monday – Friday: 8:00 AM – 5:00 PM<br>Saturday: By Appointment</p>
+          </div>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="info-icon">🌍</div>
+          <div>
+            <strong>Service Area</strong>
+            <p>Metro Atlanta, Georgia<br>and surrounding counties</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-form-box reveal">
+        <h2>Send Us a Message</h2>
+        <p>Fill out the form below and a member of our team will be in touch shortly.</p>
+        <div class="form-row">
+          <div class="fg">
+            <label>First Name</label>
+            <input type="text" placeholder="First name">
+          </div>
+          <div class="fg">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last name">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(000) 000-0000">
+        </div>
+        <div class="fg">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="fg">
+          <label>Service of Interest</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Adult Mental Health Services</option>
+            <option>Adult Day Care Programs</option>
+            <option>Family & Community Support</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Message</label>
+          <textarea placeholder="Tell us a bit about what you're looking for or any questions you have…"></textarea>
+        </div>
+        <button class="form-submit" id="submitBtn">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end page-contact -->
+
+
+<!-- ═══ FOOTER (shared) ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-brand">
+        <div class="nav-brand-icon">🌿</div>
+        <div class="nav-brand-text" style="color:white">
+          Greater Minds Helping Hands
+          <small>Inc.</small>
+        </div>
+      </div>
+      <p>Compassionate adult mental health and day care services rooted in dignity, inclusion, and professional excellence — proudly serving the Atlanta metropolitan area.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('services')">Services</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a>(678) 732-8764</a></li>
+        <li><a>2740 Jefferson St #A1<br>Austell, GA 30168</a></li>
+        <li><a>Mon–Fri: 8AM–5PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Greater Minds Helping Hands Inc. All rights reserved.</p>
+    <p>Atlanta, Georgia · (678) 732-8764</p>
+  </div>
+</footer>
+
+<script>
+// ─── PAGE NAVIGATION ───────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 100);
+}
+
+// ─── SCROLL REVEAL ─────────────────────────
+function initReveal() {
+  const reveals = document.querySelectorAll('.page.active .reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+}
+initReveal();
+
+// ─── NAV SCROLL ────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ─── FORM SUBMIT ───────────────────────────
+document.getElementById('submitBtn').addEventListener('click', function() {
+  this.textContent = '✓ Message Sent!';
+  this.style.background = '#1f5c54';
+  setTimeout(() => {
+    this.textContent = 'Send Message';
+    this.style.background = '';
+  }, 3500);
+});
+</script>
+</body>
+</html>
